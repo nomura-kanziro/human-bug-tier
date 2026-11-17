@@ -7,7 +7,7 @@
 | **git user** | nomura (일부 PR merge: nomura-kanziro) |
 | **저장소** | human-bug-tier |
 | **정렬** | **과거 → 현재** (위 = 오래됨, 아래 = 최신) |
-| **커밋 수** | 427 |
+| **커밋 수** | 428 |
 | **기간** | 2026-03-20 ~ 2026-11-17 |
 | **명세** | [README.md](./README.md) 필드·템플릿 준수 |
 
@@ -456,6 +456,7 @@
 | 425 | 2026-11-17 | [`9e1bf3c`](#9e1bf3c) | docs(architecture): 아이콘형 간편 아키텍처·폴더별 간편 구조 그림 추가, 휴버토큰·모바일 반영 문서 전체 갱신 |
 | 426 | 2026-11-17 | [`2eaa1b8`](#2eaa1b8) | feat(mobile): 앱 기반 구축 — 하단 탭·화면 이동, 테마, 보안 저장 로그인 기반, 홈·공식 티어표·공지·서버 상태 화면 |
 | 427 | 2026-11-17 | [`c8b012c`](#c8b012c) | feat(mobile): 게시판(목록·검색·무한 스크롤·상세·추천·댓글)·로그인·내 정보·행운 뽑기 화면, 게시판 가벼운 목록 API |
+| 428 | 2026-11-17 | [`pending`](#pending) | feat(mobile): 커스텀 메이커 화면 — 탭 배치·옮기기·꾸미기·자동 저장·게시판 업로드, 02 화면 구축 기록 |
 
 ---
 
@@ -8174,6 +8175,22 @@
 - **범위**: feat / mobile · backend(tierlists)
 - **요약**: 앱에 게시판과 계정 흐름을 붙였다. 게시판 탭: 제목/@작성자 검색, 20개씩 무한 스크롤(`onEndReached`)·당겨서 새로고침, 썸네일 카드. 상세: 게시글의 tierData(등급 정의·배치·꾸미기)를 `TierView` 가 한 등급씩 읽기 전용으로 그리고(칸 이름 규칙 `<등급번호>_<세부등급>`은 웹과 같음, 테두리 색·이펙트별 배경색만 입히고 움직이는 이펙트는 앱에서 생략해 가볍게 — `lib/tierStyle.js`), 추천 토글·댓글 목록/등록/삭제(본인 판정은 웹과 같은 이메일 우선 규칙, 로그인 필요 시 안내 후 로그인 화면). 로그인 화면: 웹과 같은 아이디(닉네임)+비밀번호, 성공하면 보안 저장소에 토큰 저장, 하루 첫 로그인의 출석 포인트 안내, 가입·찾기는 웹으로 안내. 내 정보 탭: 계정, 행운 포인트·뽑은 횟수·최고 티어, 출석, 휴버토큰·무료 횟수 카드(당겨서 새로고침), 메뉴(행운 뽑기·공지·서버 상태·웹), 로그아웃. 행운 뽑기: 오늘의 행운 티어 — 회원은 하루 20회·쿨다운·포인트·최근 기록, 게스트는 24시간 1회 체크(기기에 기억), 릴 연출 2.2초 뒤 결과 이미지·티어·증감, 티어별 확률·포인트 표, 포커·랜덤 뽑기는 웹으로 안내. 백엔드: `GET /api/tierlists?view=list&limit=&skip=` 가벼운 목록 추가 — 배치 데이터(tierData)를 빼고 카드 필드만, 최대 50개 페이지(웹은 옛 응답 그대로 — 게시글 7개 목록 약 149KB 에서 배치를 빼 모바일 데이터를 아낌). 확인: Android 번들(2.1MB대), 웹 미리보기를 390px 로 열어 운영 API 에 붙여 게시판 목록·게시글 상세(1티어 배치 이미지)·행운 뽑기(게스트 결과)·내 정보를 캡처해 확인. 운영 서버에는 `view=list` 가 아직 없어 앱은 옛 전체 응답으로도 동작한다(페이지 판정이 '개수 = 20'이라 한 번에 끝남).
 - **주요 파일**: `mobile/src/screens/BoardScreens.jsx`, `mobile/src/screens/LoginScreen.jsx`, `mobile/src/screens/MyScreen.jsx`, `mobile/src/screens/LuckDrawScreen.jsx`, `mobile/src/components/TierView.jsx`, `mobile/src/lib/tierStyle.js`, `mobile/src/navigation.jsx`, `backend/controllers/tierController.js`
+- **관련 RDMD**: `RDMD/frontend/16-mobile/02-mobile-screens-record.md`
+
+[▲ 목차로](#목차)
+
+<a id="pending"></a>
+
+### 428. 2026-11-17 — `pending`
+
+- **hash (short)**: `pending`
+- **hash (full)**: `pending`
+- **author**: nomura
+- **message**: feat(mobile): 커스텀 메이커 화면 — 탭 배치·옮기기·꾸미기·자동 저장·게시판 업로드, 02 화면 구축 기록
+- **git**: `git show pending`
+- **범위**: feat / mobile
+- **요약**: 앱에 커스텀 메이커를 붙였다. 모바일은 끌어다 놓기 대신 탭 배치: 칸의 ＋ 로 캐릭터 고르기(검색·연속 선택·다시 누르면 빼기, 다른 칸에 있으면 흐리게), 놓인 캐릭터를 누르면 다른 티어·세부 등급으로 옮기거나 빼기. 같은 캐릭터는 한 칸에만. 배치·꾸미기는 웹과 같은 형식으로 AsyncStorage 에 0.4초 모아 자동 저장하고, 불러올 때 현재 카탈로그로 id·이미지를 다시 맞춘다. 꾸미기는 티어별 테두리 색 10종·배경 이펙트 11종(모든 티어 적용/되돌리기). 게시판 업로드는 로그인 필요 — 웹과 같은 payload(tierState·tierDefinitions·style.byGrade, 이미지 경로 /tier-media/tier-image/ 정규화, 첫 캐릭터 썸네일)로 POST /api/tierlists 후 올린 글 상세로 이동. 에이전트 봇 초안용 saveDraft·toZones 포함. PNG/PDF 저장은 앱 무게 때문에 보류. 의존성 @react-native-async-storage/async-storage 1개 추가. 앞선 426·427 커밋이 가리키던 RDMD/frontend/16-mobile/02-mobile-screens-record.md 를 작성. 확인: Android 번들 성공, 웹 미리보기 390px 로 배치·이동 시트·고르기 화면 캡처.
+- **주요 파일**: `mobile/src/lib/maker.js`, `mobile/src/screens/CustomMakerScreen.jsx`, `mobile/src/navigation.jsx`, `mobile/package.json`, `mobile/package-lock.json`, `RDMD/frontend/16-mobile/02-mobile-screens-record.md`
 - **관련 RDMD**: `RDMD/frontend/16-mobile/02-mobile-screens-record.md`
 
 [▲ 목차로](#목차)

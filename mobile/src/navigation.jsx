@@ -7,6 +7,7 @@ import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Text } from 'react-native';
+import CustomMakerScreen from './screens/CustomMakerScreen';
 import HomeScreen from './screens/HomeScreen';
 import { BoardScreen, PostDetailScreen } from './screens/BoardScreens';
 import LoginScreen from './screens/LoginScreen';
@@ -66,7 +67,8 @@ export default function RootNavigation() {
         <Stack.Screen name="NoticeDetail" component={NoticeDetailScreen} options={{ title: '공지' }} />
         <Stack.Screen name="PostDetail" component={PostDetailScreen} options={{ title: '게시글' }} />
         <Stack.Screen name="Login" component={LoginScreen} options={{ title: '로그인' }} />
-        <Stack.Screen name="LuckDraw" component={LuckDrawScreen} options={{ title: '행운 뽑기' }} />
+        <Stack.Screen name="CustomMaker" component={CustomMakerScreen} options={{ title: '커스텀 메이커' }} />
+        <Stack.Screen name="LuckDraw"component={LuckDrawScreen} options={{ title: '행운 뽑기' }} />
         <Stack.Screen name="Status" component={StatusScreen} options={{ title: '서버 연결 상태' }} />
       </Stack.Navigator>
     </NavigationContainer>
