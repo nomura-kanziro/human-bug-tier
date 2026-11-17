@@ -454,7 +454,7 @@
 | 423 | 2026-11-17 | [`dc9f084`](#dc9f084) | feat(agent-bot): 엔진·모델·effort 선택 UI, 휴버토큰 잔액·요금표·충전 신청 패널, 관리자 휴버토큰 관리 화면 |
 | 424 | 2026-11-17 | [`97e2372`](#97e2372) | feat(mobile): React Native(Expo SDK 58) 모바일 앱 뼈대 — 서버 연결 상태 확인 화면, Android·iOS 빌드 설정, /api/site/status |
 | 425 | 2026-11-17 | [`9e1bf3c`](#9e1bf3c) | docs(architecture): 아이콘형 간편 아키텍처·폴더별 간편 구조 그림 추가, 휴버토큰·모바일 반영 문서 전체 갱신 |
-| 426 | 2026-11-17 | [`pending`](#pending) | feat(mobile): 앱 기반 구축 — 하단 탭·화면 이동, 테마, 보안 저장 로그인 기반, 홈·공식 티어표·공지·서버 상태 화면 |
+| 426 | 2026-11-17 | [`2eaa1b8`](#2eaa1b8) | feat(mobile): 앱 기반 구축 — 하단 탭·화면 이동, 테마, 보안 저장 로그인 기반, 홈·공식 티어표·공지·서버 상태 화면 |
 
 ---
 
@@ -8145,15 +8145,15 @@
 
 [▲ 목차로](#목차)
 
-<a id="pending"></a>
+<a id="2eaa1b8"></a>
 
-### 426. 2026-11-17 — `pending`
+### 426. 2026-11-17 — `2eaa1b8`
 
-- **hash (short)**: `pending`
-- **hash (full)**: `pending`
+- **hash (short)**: `2eaa1b8`
+- **hash (full)**: `2eaa1b85115bc5af27ffafee8efcaf1724ebac2b`
 - **author**: nomura
 - **message**: feat(mobile): 앱 기반 구축 — 하단 탭·화면 이동, 테마, 보안 저장 로그인 기반, 홈·공식 티어표·공지·서버 상태 화면
-- **git**: `git show pending`
+- **git**: `git show 2eaa1b8`
 - **범위**: feat / mobile
 - **요약**: 뼈대(상태 확인 화면 하나)를 실제 앱 구조로 확장하기 시작했다(창시자 지시 "제대로 구축하고 화면에 구현"). 기반: React Navigation(하단 탭 + 네이티브 스택, 탭 아이콘은 이모지로 폰트를 안 묶음), `theme.js`(웹과 같은 앰버 라이트/다크, 기기 설정을 따름), `storage.js`(expo-secure-store, 웹 미리보기는 localStorage), `api.js`(웹과 같은 /api 를 부르는 fetch 래퍼 `apiRequest` — 예외를 던지지 않고 { ok, status, data } 반환, 8초 제한, 토큰 거부 시 자동 로그아웃 훅 · NDJSON 스트림 `apiStream` 은 expo/fetch 로 — 에이전트 봇 화면용), `auth.js`(AuthProvider: 저장된 토큰·서버 주소 복원, 로그인/로그아웃, 서버 주소 변경), `ui.js`(Btn·Card·Chip·Img(expo-image 디스크 캐시)·Loading·ErrorBox·`useFetch`), `lib/tiers.js`(웹 정본 tiers.json 을 `scripts/sync-tiers.js` 로 복사한 번들 데이터 + 서버 이미지 URL 변환), `lib/format.js`(날짜·공지 마크다운 파서 — 웹 noticeFormat 과 같은 문법). 화면: 홈(로고·바로가기 6개·최근 공지 3개·당겨서 새로고침), 공식 티어표(1~9티어 칩 선택, 세부 등급별 3열 SectionList 가상화 — 화면에 보이는 줄만 그림, 탭하면 큰 이미지·티어·등급), 공지(목록 전체/공지/새 소식 필터, 상세는 RichText 가 마크다운을 RN 부품으로 렌더 — 제목·목록·인용·이미지·링크·굵게), 서버 연결 상태(뼈대 화면을 옮김 + 서버 주소 바꾸기), 더보기 메뉴. 게시판·에이전트 봇·커스텀 메이커·행운 뽑기·로그인 탭/화면은 다음 커밋에서 붙인다(홈 바로가기만 미리 있음). 확인: Android 번들 생성(880개 모듈, 2.1MB Hermes), 웹 미리보기(react-native-web)를 헤드리스 크롬 390px 폭으로 열어 운영 API 에 붙여 홈·티어표(3티어 56명, 이미지 로드)·공지 화면을 캡처해 확인.
 - **주요 파일**: `mobile/App.js`, `mobile/src/navigation.jsx`, `mobile/src/api.js`, `mobile/src/auth.js`, `mobile/src/storage.js`, `mobile/src/theme.js`, `mobile/src/ui.js`, `mobile/src/lib/tiers.js`, `mobile/src/lib/format.js`, `mobile/src/components/RichText.jsx`, `mobile/src/screens/`, `mobile/src/data/tiers.json`, `mobile/scripts/sync-tiers.js`, `mobile/package.json`
