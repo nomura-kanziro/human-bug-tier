@@ -457,7 +457,7 @@
 | 426 | 2026-11-17 | [`2eaa1b8`](#2eaa1b8) | feat(mobile): 앱 기반 구축 — 하단 탭·화면 이동, 테마, 보안 저장 로그인 기반, 홈·공식 티어표·공지·서버 상태 화면 |
 | 427 | 2026-11-17 | [`c8b012c`](#c8b012c) | feat(mobile): 게시판(목록·검색·무한 스크롤·상세·추천·댓글)·로그인·내 정보·행운 뽑기 화면, 게시판 가벼운 목록 API |
 | 428 | 2026-11-17 | [`143d828`](#143d828) | feat(mobile): 커스텀 메이커 화면 — 탭 배치·옮기기·꾸미기·자동 저장·게시판 업로드, 02 화면 구축 기록 |
-| 429 | 2026-11-17 | [`pending`](#pending) | feat(mobile): 에이전트 봇 탭·휴버토큰 화면 — 엔진 선택·스트리밍·결과 카드 5종·초안을 메이커로 열기, 모바일 문서 갱신 |
+| 429 | 2026-11-17 | [`64e3e0e`](#64e3e0e) | feat(mobile): 에이전트 봇 탭·휴버토큰 화면 — 엔진 선택·스트리밍·결과 카드 5종·초안을 메이커로 열기, 모바일 문서 갱신 |
 
 ---
 
@@ -8196,15 +8196,15 @@
 
 [▲ 목차로](#목차)
 
-<a id="pending"></a>
+<a id="64e3e0e"></a>
 
-### 429. 2026-11-17 — `pending`
+### 429. 2026-11-17 — `64e3e0e`
 
-- **hash (short)**: `pending`
-- **hash (full)**: `pending`
+- **hash (short)**: `64e3e0e`
+- **hash (full)**: `64e3e0efc276bd00fd13d6c95c57376fb26eefe7`
 - **author**: nomura
 - **message**: feat(mobile): 에이전트 봇 탭·휴버토큰 화면 — 엔진 선택·스트리밍·결과 카드 5종·초안을 메이커로 열기, 모바일 문서 갱신
-- **git**: `git show pending`
+- **git**: `git show 64e3e0e`
 - **범위**: feat / mobile · docs
 - **요약**: 앱에 에이전트 봇을 붙였다. 하단 탭(🤖 에이전트)과 AgentProvider(앱 맨 위 — 다른 탭에서도 작업이 끝까지 감, 작업 중 탭에 …, 끝나면 ● 배지, 대화는 메모리에만·로그아웃 시 삭제). 해설 글자는 ref 에 모아 80ms 마다 한 번 반영, 정지 버튼(AbortController), 사용자가 위로 올려 읽으면 자동 스크롤 멈춤. 엔진 시트: 무료(오늘 남은 횟수) / Claude(모델 패밀리별 선택·effort 칩·한 번에 드는 휴버토큰, API 키 없으면 경고) — 요금·모델은 서버 /api/ai/agent/info 값 그대로(앱에 숫자 없음), 마지막 선택 기기에 기억. 계획 줄에 비용·남은 횟수·환불 안내. 결과 카드 5종(티어표 초안·비교 분석·게시판/공지 모아 보기·내 현황·통합 검색) — 게시글·공지는 앱 화면으로 이동, 티어표 초안은 saveDraft 후 커스텀 메이커로 열기, 분석 요청에는 지금 메이커 배치(toZones)를 같이 보냄. 비회원은 로그인 안내 화면. 휴버토큰 화면: 보유량, 모델×effort 요금표, 구매 신청·후원 신청(후원 페이지 열기), 신청·사용 내역, 결제 정보 입력 금지 안내. 내 정보 메뉴에 휴버토큰·커스텀 메이커 추가. 문서: mobile/README 를 화면 구축 단계로 전면 갱신(화면표·파일 구조·의존성·미리보기), 02 기록에 에이전트 절 추가, RDMD frontend/README·README·features·work-history 갱신. 확인: Android 번들 성공, 웹 미리보기 390px 로 가짜 에이전트 API(스트림)에 붙여 예시 질문→계획·단계·카드·스트리밍·배지, 초안→메이커 64명 반영, 휴버토큰 화면 캡처. 실제 Claude 호출은 서버 키가 없어 못 함.
 - **주요 파일**: `mobile/App.js`, `mobile/src/agent.js`, `mobile/src/screens/AgentScreen.jsx`, `mobile/src/screens/TokenShopScreen.jsx`, `mobile/src/screens/MyScreen.jsx`, `mobile/src/navigation.jsx`, `mobile/README.md`, `RDMD/frontend/16-mobile/02-mobile-screens-record.md`, `RDMD/frontend/README.md`, `RDMD/README.md`, `RDMD/features/overview.md`, `RDMD/summary/work-history.md`
