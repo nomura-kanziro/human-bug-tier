@@ -11,6 +11,7 @@
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AgentProvider } from './src/agent';
 import { AuthProvider, useAuth } from './src/auth';
 import RootNavigation from './src/navigation';
 import { useTheme } from './src/theme';
@@ -34,7 +35,9 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <AuthProvider>
-        <Root />
+        <AgentProvider>
+          <Root />
+        </AgentProvider>
       </AuthProvider>
     </SafeAreaProvider>
   );

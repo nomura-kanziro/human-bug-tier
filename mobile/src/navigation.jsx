@@ -1,12 +1,15 @@
 // ========================================================
 // navigation.jsx — 하단 탭 + 화면 쌓기(React Navigation)
 // ========================================================
-// 탭: 홈 · 티어표 · 게시판 · 내 정보. (에이전트 봇·커스텀 메이커는 해당 화면을 만들 때 붙인다)
+// 탭: 홈 · 티어표 · 게시판 · 에이전트 봇 · 내 정보. 에이전트 봇은 다른 탭에 있는 동안 작업이 끝나면 탭에 점이 뜬다.
 // 탭 아이콘은 이모지로 — 아이콘 폰트를 앱에 묶지 않아 가볍다.
 import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Text } from 'react-native';
+import { useAgent } from './agent';
+import AgentScreen from './screens/AgentScreen';
+import TokenShopScreen from './screens/TokenShopScreen';
 import CustomMakerScreen from './screens/CustomMakerScreen';
 import HomeScreen from './screens/HomeScreen';
 import { BoardScreen, PostDetailScreen } from './screens/BoardScreens';
@@ -25,6 +28,7 @@ const icon = (emoji) => ({ focused }) => <Text style={{ fontSize: 20, opacity: f
 
 function Tabs() {
   const t = useTheme();
+  const { unseen, running } = useAgent();
   return (
     <Tab.Navigator
       screenOptions={{
@@ -40,6 +44,11 @@ function Tabs() {
       <Tab.Screen name="Home" component={HomeScreen} options={{ title: '휴버대 티어표', tabBarLabel: '홈', tabBarIcon: icon('🏠') }} />
       <Tab.Screen name="Tiers" component={TiersScreen} options={{ title: '공식 티어표', tabBarLabel: '티어표', tabBarIcon: icon('🏆') }} />
       <Tab.Screen name="Board" component={BoardScreen} options={{ title: '커스텀 게시판', tabBarLabel: '게시판', tabBarIcon: icon('💬') }} />
+      <Tab.Screen
+        name="Agent"
+        component={AgentScreen}
+        options={{ title: '에이전트 봇', tabBarLabel: '에이전트', tabBarIcon: icon('🤖'), tabBarBadge: running ? '…' : unseen ? '●' : undefined, tabBarBadgeStyle: { backgroundColor: t.brand, color: t.brandContrast, fontSize: 10 } }}
+      />
       <Tab.Screen name="My" component={MyScreen} options={{ title: '내 정보', tabBarIcon: icon('👤') }} />
     </Tab.Navigator>
   );
@@ -68,7 +77,8 @@ export default function RootNavigation() {
         <Stack.Screen name="PostDetail" component={PostDetailScreen} options={{ title: '게시글' }} />
         <Stack.Screen name="Login" component={LoginScreen} options={{ title: '로그인' }} />
         <Stack.Screen name="CustomMaker" component={CustomMakerScreen} options={{ title: '커스텀 메이커' }} />
-        <Stack.Screen name="LuckDraw"component={LuckDrawScreen} options={{ title: '행운 뽑기' }} />
+        <Stack.Screen name="TokenShop" component={TokenShopScreen} options={{ title: '휴버토큰' }} />
+        <Stack.Screen name="LuckDraw" component={LuckDrawScreen} options={{ title: '행운 뽑기' }} />
         <Stack.Screen name="Status" component={StatusScreen} options={{ title: '서버 연결 상태' }} />
       </Stack.Navigator>
     </NavigationContainer>

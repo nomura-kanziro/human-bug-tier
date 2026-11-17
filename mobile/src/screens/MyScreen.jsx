@@ -35,6 +35,8 @@ export default function MyScreen({ navigation }) {
 
   const menu = [
     { icon: '🍀', title: '행운 뽑기', onPress: () => navigation.navigate('LuckDraw') },
+    { icon: '🪙', title: '휴버토큰 충전 · 요금표', onPress: () => navigation.navigate('TokenShop') },
+    { icon: '🎨', title: '커스텀 메이커', onPress: () => navigation.navigate('CustomMaker') },
     { icon: '📢', title: '공지 · 새 소식', onPress: () => navigation.navigate('NoticeList') },
     { icon: '📡', title: '서버 연결 상태', onPress: () => navigation.navigate('Status') },
     { icon: '🌐', title: '웹 사이트 열기', onPress: () => Linking.openURL(SITE_URL) },

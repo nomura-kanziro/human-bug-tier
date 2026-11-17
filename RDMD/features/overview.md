@@ -56,7 +56,7 @@
 | `backend/` | API + 정적 서빙(`dist`) — [backend-api.md](./backend-api.md) | 서버 |
 | `ai-service/` | **AI 전용 서비스**(Python FastAPI · LangChain · LangGraph · RAG) — 휴버봇(`app/guidans_Chat`) + 에이전트 봇(`app/Agent-Bot`). Express `/api/ai` 뒤에서만 호출 | 서버 |
 | `root-cloudflare/functions/api/[[path]].js` | Cloudflare Pages `/api` 프록시 | 서버 |
-| `mobile/` | **모바일 앱**(React Native · Expo SDK 58) — 뼈대 단계, 서버 연결 상태 확인. 웹과 같은 `/api` — [`../../mobile/README.md`](../../mobile/README.md) | 방문자 |
+| `mobile/` | **모바일 앱**(React Native · Expo SDK 58) — 홈·티어표·게시판·에이전트 봇·내 정보 탭과 커스텀 메이커·휴버토큰·행운 뽑기 화면. 웹과 같은 `/api` — [`../../mobile/README.md`](../../mobile/README.md) | 방문자 |
 | `backend/deploy/oracle/` | Oracle VM 배포 스크립트 | 운영 |
 | `root-render/` | ⛔ 바닐라 베타(보관, 수정 금지) | — |
 | `RDMD/` | 개발 기록·가이드·기능 문서 | 개발자 |

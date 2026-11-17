@@ -42,7 +42,7 @@ RDMD/frontend/
 ├── 14-guide/            # 가이드 페이지(/guide) + 게임식 가이드 모드
 ├── 15-ai/               # AI 도우미 화면(/ai) · 에이전트 봇 화면(원형 버튼·모달) — AI 전용 서비스의 프론트 조각
 ├── 16-docs/             # README 개편 · 이미지 재생성 도구
-└── 16-mobile/           # 모바일 앱 mobile/ (React Native · Expo) — 뼈대
+└── 16-mobile/           # 모바일 앱 mobile/ (React Native · Expo) — 뼈대 · 화면
 ```
 
 파일명 규칙: `{순서}-{기능키워드}-record.md`
@@ -284,3 +284,4 @@ area: frontend
 | 파일 | legacy | 요약 |
 |------|--------|------|
 | [01-mobile-skeleton-record.md](./16-mobile/01-mobile-skeleton-record.md) | `97e2372` | 모바일 앱 뼈대 — 서버 연결 상태 확인 화면, Expo 선택 이유, 경량화(의존성 6개·Hermes 1.5MB·축소 빌드), EAS 빌드 프로필, `/api/site/status` |
+| [02-mobile-screens-record.md](./16-mobile/02-mobile-screens-record.md) | — | 모바일 화면 구축 — 하단 탭·홈·티어표·공지·게시판·로그인·내 정보·행운 뽑기·커스텀 메이커·에이전트 봇·휴버토큰, 경량화 판단, 웹 미리보기 확인 |

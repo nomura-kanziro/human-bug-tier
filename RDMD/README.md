@@ -142,7 +142,7 @@ frontend/
 ├── 13-event/              이벤트 페이지
 ├── 14-guide/              가이드 페이지 · 가이드 모드
 ├── 15-ai/                 AI 도우미 화면 · 에이전트 봇 화면
-└── 16-mobile/             모바일 앱 뼈대(React Native · Expo)
+└── 16-mobile/             모바일 앱 뼈대 · 화면(React Native · Expo)
 ```
 
 - 파일명: `{순서}-{키워드}-record.md`  
