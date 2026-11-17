@@ -1,5 +1,5 @@
 // 홈 — 로고, 바로가기 카드, 최근 공지. 웹 홈의 퀵 카드와 같은 구성을 모바일 크기로 줄였다.
-import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { apiRequest } from '../api';
 import { useAuth } from '../auth';
 import { logoUrl } from '../lib/tiers';
@@ -18,6 +18,9 @@ const QUICK = [
 
 export default function HomeScreen({ navigation }) {
   const t = useTheme();
+  const { width } = useWindowDimensions();
+  // 항상 가로 2칸: 화면 폭 − 좌우 여백(16×2) − 칸 사이 간격(10) 을 반으로 나눈 픽셀 폭(퍼센트는 반올림으로 줄이 바뀔 수 있다)
+  const cardW = Math.floor((width - 32 - 10) / 2);
   const { user } = useAuth();
   const notices = useFetch(() => apiRequest('/api/notices?limit=3', { auth: false }), []);
 
@@ -40,7 +43,7 @@ export default function HomeScreen({ navigation }) {
           <Pressable
             key={q.title}
             onPress={() => navigation.navigate(...q.go)}
-            style={({ pressed }) => [s.quick, { backgroundColor: t.card, borderColor: t.border, opacity: pressed ? 0.85 : 1 }]}
+            style={({ pressed }) => [s.quick, { width: cardW, backgroundColor: t.card, borderColor: t.border, opacity: pressed ? 0.85 : 1 }]}
           >
             <Text style={s.quickIcon}>{q.icon}</Text>
             <Text style={[s.quickTitle, { color: t.text }]}>{q.title}</Text>
@@ -75,7 +78,7 @@ const s = StyleSheet.create({
   logo: { width: 52, height: 52, borderRadius: 26 },
   title: { fontSize: 24, fontWeight: '800' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  quick: { width: '48.5%', borderWidth: 1, borderRadius: 14, padding: 14, gap: 3 },
+  quick: { borderWidth: 1, borderRadius: 14, padding: 14, gap: 3 },
   quickIcon: { fontSize: 26 },
   quickTitle: { fontSize: 15, fontWeight: '800' },
   sectionHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 8 },
