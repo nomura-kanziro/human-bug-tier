@@ -42,6 +42,19 @@ const getAllTierLists = async (req, res) => {
     }
 
     // 최신 작성순 정렬로 목록 반환
+    // view=list — 모바일 앱용 가벼운 목록: 배치 데이터(tierData)를 빼고 카드에 필요한 필드만, 페이지(limit·skip)로 나눠 보낸다.
+    // (웹은 옛 방식 그대로 전체 문서를 받는다 — 응답 모양이 바뀌지 않는다. 배치는 상세 조회로 따로 받는다.)
+    if (req.query.view === 'list') {
+      const limit = Math.min(50, Math.max(1, parseInt(req.query.limit, 10) || 20));
+      const skip = Math.max(0, parseInt(req.query.skip, 10) || 0);
+      const light = await TierList.find(filter)
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .select('title author description thumbnail likeCount viewCount createdAt isPublic reported')
+        .lean();
+      return res.json(light);
+    }
     const tierLists = await TierList.find(filter).sort({ createdAt: -1 });
     res.json(tierLists);
   } catch (err) {
