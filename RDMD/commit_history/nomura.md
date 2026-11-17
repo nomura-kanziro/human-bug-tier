@@ -7,7 +7,7 @@
 | **git user** | nomura (일부 PR merge: nomura-kanziro) |
 | **저장소** | human-bug-tier |
 | **정렬** | **과거 → 현재** (위 = 오래됨, 아래 = 최신) |
-| **커밋 수** | 425 |
+| **커밋 수** | 426 |
 | **기간** | 2026-03-20 ~ 2026-11-17 |
 | **명세** | [README.md](./README.md) 필드·템플릿 준수 |
 
@@ -454,6 +454,7 @@
 | 423 | 2026-11-17 | [`dc9f084`](#dc9f084) | feat(agent-bot): 엔진·모델·effort 선택 UI, 휴버토큰 잔액·요금표·충전 신청 패널, 관리자 휴버토큰 관리 화면 |
 | 424 | 2026-11-17 | [`97e2372`](#97e2372) | feat(mobile): React Native(Expo SDK 58) 모바일 앱 뼈대 — 서버 연결 상태 확인 화면, Android·iOS 빌드 설정, /api/site/status |
 | 425 | 2026-11-17 | [`9e1bf3c`](#9e1bf3c) | docs(architecture): 아이콘형 간편 아키텍처·폴더별 간편 구조 그림 추가, 휴버토큰·모바일 반영 문서 전체 갱신 |
+| 426 | 2026-11-17 | [`pending`](#pending) | feat(mobile): 앱 기반 구축 — 하단 탭·화면 이동, 테마, 보안 저장 로그인 기반, 홈·공식 티어표·공지·서버 상태 화면 |
 
 ---
 
@@ -8141,5 +8142,21 @@
 - **요약**: 창시자가 보여 준 예시(로고로 서버·통신을 그린 그림)처럼 직관적인 간편 아키텍처 그림 `docs/readme/diagrams/architecture-simple.png`(클라이언트 웹·모바일 → Cloudflare Pages → Oracle VM 안 웹 서버 nginx·Node·Express / AI 서버 FastAPI·LangGraph·Ollama → MongoDB Atlas · Claude API · Oracle Autonomous DB · 외부 연동)을 만들어 루트 README "시스템 아키텍처" 바로 아래에 넣었다. 폴더별 간편 상세 구조 그림 5장(`arch-frontend`·`arch-backend`·`arch-ai`·`arch-mobile`·`arch-docs`)을 만들어 루트 README(접힘)와 `root-cloudflare/`·`backend/`·`ai-service/`·`mobile/`·`docs/readme/` README 맨 위에 넣었다. 기존 그림도 현재 상태로 고쳤다: 기술 스택(모바일 열 추가, 컬렉션 25개, Ollama·Claude 엔진), 시스템 아키텍처(ai-service "배포 준비 완료" → "운영 중", 브라우저·앱, Oracle Autonomous DB 상자, 답변 모델 설명). 그림 도구 `render-diagrams.js` 에 새 그림 6개와 "이름을 주면 그 그림만 다시 만들기"를 더했다(바뀐 8장만 256색으로 줄임). 문서 갱신: 루트 README(한눈에 숫자 25개·Claude 모델 8, Anthropic SDK·React Native 행, 에이전트 봇 절을 엔진·휴버토큰으로 교체, 모바일 절, 화면·API 표에 `/api/ai/tokens`·`/api/admin/ai-tokens`·`/api/site/status`, 폴더 트리·배포·문제 해결·문서 지도), 기능 설명 `RDMD/features/agent-bot.md`(요금 절을 "엔진과 요금"·"휴버토큰"으로 교체 — 모델×effort 요금표·근거·충전·관리자, 설정·운영 반영·확인), 새 기록 `RDMD/ai/07-agent-engines-hubertoken-record.md`, features(ai-service·README·overview·backend-api·luck-draw·admin), guides(security 휴버토큰 규칙 3줄, deploy-checklist 엔진·휴버토큰 반영 순서), 인덱스(RDMD·ai·frontend 16-mobile·backend), 작업 이력·타임라인(11-16·11-17), 옛 기록 02(백엔드·화면)에 요금 변경 안내. 스킬 정본 `.Agents/skills/ai-service/SKILL.md` 와 12종 복제본에 엔진·휴버토큰 규칙(요금표는 `utils/aiTokens.js` 한 곳, plan 에서 받고 실패·Claude 미사용 시 환불, thinking·temperature 미전송, 충전은 관리자 승인)과 상태를 반영, `CLAUDE.md`·`AGENTS.md` 에 모바일과 새 요금 규칙. `ai-service` 의 `Agent-Bot/README.md`·`planner.py` 주석 문구도 새 요금으로 고쳤다(코드 동작 변경 없음). pytest 93개 통과.
 - **주요 파일**: `docs/readme/diagrams/architecture-simple.png`, `docs/readme/diagrams/arch-frontend.png`, `docs/readme/diagrams/arch-backend.png`, `docs/readme/diagrams/arch-ai.png`, `docs/readme/diagrams/arch-mobile.png`, `docs/readme/diagrams/arch-docs.png`, `docs/readme/tools/render-diagrams.js`, `README.md`, `RDMD/features/agent-bot.md`, `RDMD/ai/07-agent-engines-hubertoken-record.md`, `.Agents/skills/ai-service/SKILL.md`, `CLAUDE.md`, `AGENTS.md`
 - **관련 RDMD**: `RDMD/ai/07-agent-engines-hubertoken-record.md` · `RDMD/features/agent-bot.md`
+
+[▲ 목차로](#목차)
+
+<a id="pending"></a>
+
+### 426. 2026-11-17 — `pending`
+
+- **hash (short)**: `pending`
+- **hash (full)**: `pending`
+- **author**: nomura
+- **message**: feat(mobile): 앱 기반 구축 — 하단 탭·화면 이동, 테마, 보안 저장 로그인 기반, 홈·공식 티어표·공지·서버 상태 화면
+- **git**: `git show pending`
+- **범위**: feat / mobile
+- **요약**: 뼈대(상태 확인 화면 하나)를 실제 앱 구조로 확장하기 시작했다(창시자 지시 "제대로 구축하고 화면에 구현"). 기반: React Navigation(하단 탭 + 네이티브 스택, 탭 아이콘은 이모지로 폰트를 안 묶음), `theme.js`(웹과 같은 앰버 라이트/다크, 기기 설정을 따름), `storage.js`(expo-secure-store, 웹 미리보기는 localStorage), `api.js`(웹과 같은 /api 를 부르는 fetch 래퍼 `apiRequest` — 예외를 던지지 않고 { ok, status, data } 반환, 8초 제한, 토큰 거부 시 자동 로그아웃 훅 · NDJSON 스트림 `apiStream` 은 expo/fetch 로 — 에이전트 봇 화면용), `auth.js`(AuthProvider: 저장된 토큰·서버 주소 복원, 로그인/로그아웃, 서버 주소 변경), `ui.js`(Btn·Card·Chip·Img(expo-image 디스크 캐시)·Loading·ErrorBox·`useFetch`), `lib/tiers.js`(웹 정본 tiers.json 을 `scripts/sync-tiers.js` 로 복사한 번들 데이터 + 서버 이미지 URL 변환), `lib/format.js`(날짜·공지 마크다운 파서 — 웹 noticeFormat 과 같은 문법). 화면: 홈(로고·바로가기 6개·최근 공지 3개·당겨서 새로고침), 공식 티어표(1~9티어 칩 선택, 세부 등급별 3열 SectionList 가상화 — 화면에 보이는 줄만 그림, 탭하면 큰 이미지·티어·등급), 공지(목록 전체/공지/새 소식 필터, 상세는 RichText 가 마크다운을 RN 부품으로 렌더 — 제목·목록·인용·이미지·링크·굵게), 서버 연결 상태(뼈대 화면을 옮김 + 서버 주소 바꾸기), 더보기 메뉴. 게시판·에이전트 봇·커스텀 메이커·행운 뽑기·로그인 탭/화면은 다음 커밋에서 붙인다(홈 바로가기만 미리 있음). 확인: Android 번들 생성(880개 모듈, 2.1MB Hermes), 웹 미리보기(react-native-web)를 헤드리스 크롬 390px 폭으로 열어 운영 API 에 붙여 홈·티어표(3티어 56명, 이미지 로드)·공지 화면을 캡처해 확인.
+- **주요 파일**: `mobile/App.js`, `mobile/src/navigation.jsx`, `mobile/src/api.js`, `mobile/src/auth.js`, `mobile/src/storage.js`, `mobile/src/theme.js`, `mobile/src/ui.js`, `mobile/src/lib/tiers.js`, `mobile/src/lib/format.js`, `mobile/src/components/RichText.jsx`, `mobile/src/screens/`, `mobile/src/data/tiers.json`, `mobile/scripts/sync-tiers.js`, `mobile/package.json`
+- **관련 RDMD**: `mobile/README.md` · `RDMD/frontend/16-mobile/02-mobile-screens-record.md`
 
 [▲ 목차로](#목차)

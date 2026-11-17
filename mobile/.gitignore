@@ -17,3 +17,4 @@ ios/
 credentials.json
 .env
 .env.*
+.expo-web/
