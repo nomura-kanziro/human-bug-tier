@@ -455,7 +455,7 @@
 | 424 | 2026-11-17 | [`97e2372`](#97e2372) | feat(mobile): React Native(Expo SDK 58) 모바일 앱 뼈대 — 서버 연결 상태 확인 화면, Android·iOS 빌드 설정, /api/site/status |
 | 425 | 2026-11-17 | [`9e1bf3c`](#9e1bf3c) | docs(architecture): 아이콘형 간편 아키텍처·폴더별 간편 구조 그림 추가, 휴버토큰·모바일 반영 문서 전체 갱신 |
 | 426 | 2026-11-17 | [`2eaa1b8`](#2eaa1b8) | feat(mobile): 앱 기반 구축 — 하단 탭·화면 이동, 테마, 보안 저장 로그인 기반, 홈·공식 티어표·공지·서버 상태 화면 |
-| 427 | 2026-11-17 | [`pending`](#pending) | feat(mobile): 게시판(목록·검색·무한 스크롤·상세·추천·댓글)·로그인·내 정보·행운 뽑기 화면, 게시판 가벼운 목록 API |
+| 427 | 2026-11-17 | [`c8b012c`](#c8b012c) | feat(mobile): 게시판(목록·검색·무한 스크롤·상세·추천·댓글)·로그인·내 정보·행운 뽑기 화면, 게시판 가벼운 목록 API |
 
 ---
 
@@ -8162,15 +8162,15 @@
 
 [▲ 목차로](#목차)
 
-<a id="pending"></a>
+<a id="c8b012c"></a>
 
-### 427. 2026-11-17 — `pending`
+### 427. 2026-11-17 — `c8b012c`
 
-- **hash (short)**: `pending`
-- **hash (full)**: `pending`
+- **hash (short)**: `c8b012c`
+- **hash (full)**: `c8b012c958d48a011075cccd963d0731f180c27d`
 - **author**: nomura
 - **message**: feat(mobile): 게시판(목록·검색·무한 스크롤·상세·추천·댓글)·로그인·내 정보·행운 뽑기 화면, 게시판 가벼운 목록 API
-- **git**: `git show pending`
+- **git**: `git show c8b012c`
 - **범위**: feat / mobile · backend(tierlists)
 - **요약**: 앱에 게시판과 계정 흐름을 붙였다. 게시판 탭: 제목/@작성자 검색, 20개씩 무한 스크롤(`onEndReached`)·당겨서 새로고침, 썸네일 카드. 상세: 게시글의 tierData(등급 정의·배치·꾸미기)를 `TierView` 가 한 등급씩 읽기 전용으로 그리고(칸 이름 규칙 `<등급번호>_<세부등급>`은 웹과 같음, 테두리 색·이펙트별 배경색만 입히고 움직이는 이펙트는 앱에서 생략해 가볍게 — `lib/tierStyle.js`), 추천 토글·댓글 목록/등록/삭제(본인 판정은 웹과 같은 이메일 우선 규칙, 로그인 필요 시 안내 후 로그인 화면). 로그인 화면: 웹과 같은 아이디(닉네임)+비밀번호, 성공하면 보안 저장소에 토큰 저장, 하루 첫 로그인의 출석 포인트 안내, 가입·찾기는 웹으로 안내. 내 정보 탭: 계정, 행운 포인트·뽑은 횟수·최고 티어, 출석, 휴버토큰·무료 횟수 카드(당겨서 새로고침), 메뉴(행운 뽑기·공지·서버 상태·웹), 로그아웃. 행운 뽑기: 오늘의 행운 티어 — 회원은 하루 20회·쿨다운·포인트·최근 기록, 게스트는 24시간 1회 체크(기기에 기억), 릴 연출 2.2초 뒤 결과 이미지·티어·증감, 티어별 확률·포인트 표, 포커·랜덤 뽑기는 웹으로 안내. 백엔드: `GET /api/tierlists?view=list&limit=&skip=` 가벼운 목록 추가 — 배치 데이터(tierData)를 빼고 카드 필드만, 최대 50개 페이지(웹은 옛 응답 그대로 — 게시글 7개 목록 약 149KB 에서 배치를 빼 모바일 데이터를 아낌). 확인: Android 번들(2.1MB대), 웹 미리보기를 390px 로 열어 운영 API 에 붙여 게시판 목록·게시글 상세(1티어 배치 이미지)·행운 뽑기(게스트 결과)·내 정보를 캡처해 확인. 운영 서버에는 `view=list` 가 아직 없어 앱은 옛 전체 응답으로도 동작한다(페이지 판정이 '개수 = 20'이라 한 번에 끝남).
 - **주요 파일**: `mobile/src/screens/BoardScreens.jsx`, `mobile/src/screens/LoginScreen.jsx`, `mobile/src/screens/MyScreen.jsx`, `mobile/src/screens/LuckDrawScreen.jsx`, `mobile/src/components/TierView.jsx`, `mobile/src/lib/tierStyle.js`, `mobile/src/navigation.jsx`, `backend/controllers/tierController.js`
