@@ -7,7 +7,7 @@
 | **git user** | nomura (일부 PR merge: nomura-kanziro) |
 | **저장소** | human-bug-tier |
 | **정렬** | **과거 → 현재** (위 = 오래됨, 아래 = 최신) |
-| **커밋 수** | 430 |
+| **커밋 수** | 431 |
 | **기간** | 2026-03-20 ~ 2026-11-17 |
 | **명세** | [README.md](./README.md) 필드·템플릿 준수 |
 
@@ -459,6 +459,7 @@
 | 428 | 2026-11-17 | [`143d828`](#143d828) | feat(mobile): 커스텀 메이커 화면 — 탭 배치·옮기기·꾸미기·자동 저장·게시판 업로드, 02 화면 구축 기록 |
 | 429 | 2026-11-17 | [`64e3e0e`](#64e3e0e) | feat(mobile): 에이전트 봇 탭·휴버토큰 화면 — 엔진 선택·스트리밍·결과 카드 5종·초안을 메이커로 열기, 모바일 문서 갱신 |
 | 430 | 2026-11-17 | [`b845f44`](#b845f44) | fix(mobile): 홈 바로가기 카드가 한 줄로 쌓이던 문제 — 화면 폭 기준 픽셀로 항상 가로 2칸 |
+| 431 | 2026-12-02 | [`pending`](#pending) | chore(footer): 사이트 버전 1.1.0 → 1.1.5, AI 지식 문서 업데이트 이력 반영 |
 
 ---
 
@@ -8226,5 +8227,21 @@
 - **요약**: 홈의 바로가기 카드가 width 48.5% + gap 10 조합이라 화면 폭에 따라 반올림으로 두 번째 칸이 다음 줄로 밀려 세로 한 줄로 쌓였다. useWindowDimensions 로 (폭 − 좌우 여백 32 − 간격 10) / 2 픽셀 폭을 계산해 항상 가로 2칸이 되게 했다. 웹 미리보기 360px·390px 에서 2열 확인.
 - **주요 파일**: `mobile/src/screens/HomeScreen.jsx`
 - **관련 RDMD**: `RDMD/frontend/16-mobile/02-mobile-screens-record.md`
+
+[▲ 목차로](#목차)
+
+<a id="pending"></a>
+
+### 431. 2026-12-02 — `pending`
+
+- **hash (short)**: `pending`
+- **hash (full)**: `pending`
+- **author**: nomura
+- **message**: chore(footer): 사이트 버전 1.1.0 → 1.1.5, AI 지식 문서 업데이트 이력 반영
+- **git**: `git show pending`
+- **범위**: chore / footer · ai-service knowledge
+- **요약**: `Footer.jsx` 의 `SITE_VERSION` 을 1.1.0 에서 1.1.5 로 올리고, AI 지식 문서 `14-site-updates.md` 의 "지금 버전"과 1.1.5 항목(에이전트 봇 작업 종류·무료 엔진 하루 20회·사이트 상태 정보)을 추가. 코드 로직 변경 없음
+- **주요 파일**: `root-cloudflare/src/components/Footer.jsx`, `ai-service/knowledge/14-site-updates.md`
+- **관련 RDMD**: 없음
 
 [▲ 목차로](#목차)
