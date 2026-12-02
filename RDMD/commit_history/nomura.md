@@ -459,7 +459,7 @@
 | 428 | 2026-11-17 | [`143d828`](#143d828) | feat(mobile): 커스텀 메이커 화면 — 탭 배치·옮기기·꾸미기·자동 저장·게시판 업로드, 02 화면 구축 기록 |
 | 429 | 2026-11-17 | [`64e3e0e`](#64e3e0e) | feat(mobile): 에이전트 봇 탭·휴버토큰 화면 — 엔진 선택·스트리밍·결과 카드 5종·초안을 메이커로 열기, 모바일 문서 갱신 |
 | 430 | 2026-11-17 | [`b845f44`](#b845f44) | fix(mobile): 홈 바로가기 카드가 한 줄로 쌓이던 문제 — 화면 폭 기준 픽셀로 항상 가로 2칸 |
-| 431 | 2026-12-02 | [`pending`](#pending) | chore(footer): 사이트 버전 1.1.0 → 1.1.5, AI 지식 문서 업데이트 이력 반영 |
+| 431 | 2026-12-02 | [`62b5de6`](#62b5de6) | chore(footer): 사이트 버전 1.1.0 → 1.1.5, AI 지식 문서 업데이트 이력 반영 |
 
 ---
 
@@ -8230,15 +8230,15 @@
 
 [▲ 목차로](#목차)
 
-<a id="pending"></a>
+<a id="62b5de6"></a>
 
-### 431. 2026-12-02 — `pending`
+### 431. 2026-12-02 — `62b5de6`
 
-- **hash (short)**: `pending`
-- **hash (full)**: `pending`
+- **hash (short)**: `62b5de6`
+- **hash (full)**: `62b5de6d975f3f86181e4bbcb33af79de83daa20`
 - **author**: nomura
 - **message**: chore(footer): 사이트 버전 1.1.0 → 1.1.5, AI 지식 문서 업데이트 이력 반영
-- **git**: `git show pending`
+- **git**: `git show 62b5de6`
 - **범위**: chore / footer · ai-service knowledge
 - **요약**: `Footer.jsx` 의 `SITE_VERSION` 을 1.1.0 에서 1.1.5 로 올리고, AI 지식 문서 `14-site-updates.md` 의 "지금 버전"과 1.1.5 항목(에이전트 봇 작업 종류·무료 엔진 하루 20회·사이트 상태 정보)을 추가. 코드 로직 변경 없음
 - **주요 파일**: `root-cloudflare/src/components/Footer.jsx`, `ai-service/knowledge/14-site-updates.md`
