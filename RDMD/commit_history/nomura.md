@@ -460,7 +460,7 @@
 | 429 | 2026-11-17 | [`64e3e0e`](#64e3e0e) | feat(mobile): 에이전트 봇 탭·휴버토큰 화면 — 엔진 선택·스트리밍·결과 카드 5종·초안을 메이커로 열기, 모바일 문서 갱신 |
 | 430 | 2026-11-17 | [`b845f44`](#b845f44) | fix(mobile): 홈 바로가기 카드가 한 줄로 쌓이던 문제 — 화면 폭 기준 픽셀로 항상 가로 2칸 |
 | 431 | 2026-12-02 | [`62b5de6`](#62b5de6) | chore(footer): 사이트 버전 1.1.0 → 1.1.5, AI 지식 문서 업데이트 이력 반영 |
-| 432 | 2026-12-23 | [`pending`](#pending) | feat(tier): 1티어에 콘고 추가, 1티어 이미지 4장 교체(이바 칸토·노무라·사카키 쇼스케·세라 렌지로) |
+| 432 | 2026-12-23 | [`1d0f7f2`](#1d0f7f2) | feat(tier): 1티어에 콘고 추가, 1티어 이미지 4장 교체(이바 칸토·노무라·사카키 쇼스케·세라 렌지로) |
 
 ---
 
@@ -2400,7 +2400,7 @@
 - **hash (full)**: `28b4d6d9b9d5cbcd4906c575f5ec7992e27d5254`
 - **author**: nomura
 - **message**: docs(env): add root and backend .env.example with dual dotenv load
-- **git**: `git show pending-env-root`
+- **git**: `git show 1d0f7f2-env-root`
 - **범위**: docs / backend / env
 - **요약**: 루트·backend용 .env.example을 정리하고, server.js가 루트 .env 후 backend/.env를 로드하도록 했다. DEPLOY/README/팀 규칙에 설정 절차를 반영함. 실 .env는 gitignore 유지.
 - **주요 파일**: `.env.example`, `backend/.env.example`, `backend/server.js`, `README.md`, `DEPLOY.md`, `CLAUDE.md`, `team/01-rules.md`
@@ -2418,7 +2418,7 @@
 - **hash (full)**: `d43cf11877adb6e8a5204d6499aba57ae94c1042`
 - **author**: nomura
 - **message**: feat(custom-maker): mobile tap-to-place characters and maker layout
-- **git**: `git show pending-mobile2-1`
+- **git**: `git show 1d0f7f2-mobile2-1`
 - **범위**: frontend / custom-maker / mobile
 - **요약**: 모바일에서 DnD 대신 캐릭터 탭 선택 후 티어 칸 탭으로 배치·풀 복귀가 되게 했다. 제작 화면 안내 문구·선택 하이라이트·레이아웃을 보강하고 이미지 경로 슬래시를 고쳤다.
 - **주요 파일**: `custom-maker/custom-maker.js`, `custom-maker.html`, `custom-maker.css`, `custom-maker_post.html`
@@ -2436,7 +2436,7 @@
 - **hash (full)**: `7fa34381662f6081ff7e6b53833f5f347521cee8`
 - **author**: nomura
 - **message**: fix(ui): goHome always to index, tier mobile CSS, coming-soon nav
-- **git**: `git show pending-mobile2-2`
+- **git**: `git show 1d0f7f2-mobile2-2`
 - **범위**: frontend / mobile / common
 - **요약**: goHome을 항상 index.html로 통일하고, 공식 티어 페이지 공통 모바일 CSS를 적용했다. 미구현 메뉴(이벤트·행운 뽑기)는 준비 중으로 표시해 빈 # 링크 혼란을 줄였다.
 - **주요 파일**: `common.js`, `header.html`, `index.html`, `Header_Footer.css`, `tier-class/tier-responsive.css`, `tier1-9.html`
@@ -2454,7 +2454,7 @@
 - **hash (full)**: `8aa641065a25fd56ae9352031cb023655a827a0e`
 - **author**: nomura
 - **message**: fix(backend): load backend .env with override so MONGO_URI is not blanked by root
-- **git**: `git show pending-mongo-env`
+- **git**: `git show 1d0f7f2-mongo-env`
 - **범위**: backend / env
 - **요약**: 루트 .env 의 빈 MONGO_URI= 때문에 backend URI가 무시되던 dotenv 순서를 고쳤다. backend/.env 를 override로 우선 적용하고, DB 미연결 시 공지 API가 503으로 원인을 안내하도록 했다.
 - **주요 파일**: `backend/server.js`, `backend/controllers/noticeController.js`, `.env.example`, `backend/.env.example`
@@ -8247,15 +8247,15 @@
 
 [▲ 목차로](#목차)
 
-<a id="pending"></a>
+<a id="1d0f7f2"></a>
 
-### 432. 2026-12-23 — `pending`
+### 432. 2026-12-23 — `1d0f7f2`
 
-- **hash (short)**: `pending`
-- **hash (full)**: `pendingfull`
+- **hash (short)**: `1d0f7f2`
+- **hash (full)**: `1d0f7f22e71d6b8f9ad7953d2c4c53df50210a67`
 - **author**: nomura
 - **message**: feat(tier): 1티어에 콘고 추가, 1티어 이미지 4장 교체(이바 칸토·노무라·사카키 쇼스케·세라 렌지로)
-- **git**: `git show pending`
+- **git**: `git show 1d0f7f2`
 - **범위**: feat / tier-class · mobile
 - **요약**: 공식 티어표 1티어에 콘고를 추가(`1 tier/kongo.jpg`)하고, 1티어 이미지 4장(iba kanto·nomura·sakaki choske·sera renjiro)을 새 파일로 교체. 웹 정본 `tiers.json` 과 모바일 앱 복사본에 같은 항목 반영.
 - **주요 파일**: `root-cloudflare/src/data/tiers.json`, `mobile/src/data/tiers.json`, `root-cloudflare/public/tier-media/tier-image/1 tier/`
