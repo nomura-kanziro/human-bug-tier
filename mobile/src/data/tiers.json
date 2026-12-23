@@ -97,6 +97,11 @@
             "name": "바스"
           },
           {
+            "img": "1 tier/kongo.jpg",
+            "alt": "콘고",
+            "name": "콘고"
+          },
+          {
             "img": "1 tier/iba kanto.jpg",
             "alt": "이바 칸토",
             "name": "*이바 칸토"

@@ -7,8 +7,8 @@
 | **git user** | nomura (일부 PR merge: nomura-kanziro) |
 | **저장소** | human-bug-tier |
 | **정렬** | **과거 → 현재** (위 = 오래됨, 아래 = 최신) |
-| **커밋 수** | 431 |
-| **기간** | 2026-03-20 ~ 2026-11-17 |
+| **커밋 수** | 432 |
+| **기간** | 2026-03-20 ~ 2026-12-23 |
 | **명세** | [README.md](./README.md) 필드·템플릿 준수 |
 
 > 폴더 안내: [README.md](./README.md)  ·  상세 기능 일지: [../frontend/](../frontend/README.md) · [../backend/](../backend/README.md)
@@ -460,6 +460,7 @@
 | 429 | 2026-11-17 | [`64e3e0e`](#64e3e0e) | feat(mobile): 에이전트 봇 탭·휴버토큰 화면 — 엔진 선택·스트리밍·결과 카드 5종·초안을 메이커로 열기, 모바일 문서 갱신 |
 | 430 | 2026-11-17 | [`b845f44`](#b845f44) | fix(mobile): 홈 바로가기 카드가 한 줄로 쌓이던 문제 — 화면 폭 기준 픽셀로 항상 가로 2칸 |
 | 431 | 2026-12-02 | [`62b5de6`](#62b5de6) | chore(footer): 사이트 버전 1.1.0 → 1.1.5, AI 지식 문서 업데이트 이력 반영 |
+| 432 | 2026-12-23 | [`pending`](#pending) | feat(tier): 1티어에 콘고 추가, 1티어 이미지 4장 교체(이바 칸토·노무라·사카키 쇼스케·세라 렌지로) |
 
 ---
 
@@ -8242,6 +8243,22 @@
 - **범위**: chore / footer · ai-service knowledge
 - **요약**: `Footer.jsx` 의 `SITE_VERSION` 을 1.1.0 에서 1.1.5 로 올리고, AI 지식 문서 `14-site-updates.md` 의 "지금 버전"과 1.1.5 항목(에이전트 봇 작업 종류·무료 엔진 하루 20회·사이트 상태 정보)을 추가. 코드 로직 변경 없음
 - **주요 파일**: `root-cloudflare/src/components/Footer.jsx`, `ai-service/knowledge/14-site-updates.md`
+- **관련 RDMD**: 없음
+
+[▲ 목차로](#목차)
+
+<a id="pending"></a>
+
+### 432. 2026-12-23 — `pending`
+
+- **hash (short)**: `pending`
+- **hash (full)**: `pendingfull`
+- **author**: nomura
+- **message**: feat(tier): 1티어에 콘고 추가, 1티어 이미지 4장 교체(이바 칸토·노무라·사카키 쇼스케·세라 렌지로)
+- **git**: `git show pending`
+- **범위**: feat / tier-class · mobile
+- **요약**: 공식 티어표 1티어에 콘고를 추가(`1 tier/kongo.jpg`)하고, 1티어 이미지 4장(iba kanto·nomura·sakaki choske·sera renjiro)을 새 파일로 교체. 웹 정본 `tiers.json` 과 모바일 앱 복사본에 같은 항목 반영.
+- **주요 파일**: `root-cloudflare/src/data/tiers.json`, `mobile/src/data/tiers.json`, `root-cloudflare/public/tier-media/tier-image/1 tier/`
 - **관련 RDMD**: 없음
 
 [▲ 목차로](#목차)
